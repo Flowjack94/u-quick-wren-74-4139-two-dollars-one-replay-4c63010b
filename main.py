@@ -7,11 +7,11 @@ reply per batch on stdout. Fully deterministic: no randomness, no clock, no
 environment reads; every iteration is over sorted keys.
 
 Strategy (two entry sleeves, one shared 5-position cap):
-  M) Momentum scalp: a mint whose price is >= 2.5x its price 20 trades ago
+  M) Momentum scalp: a mint whose price is >= 2.7x its price 20 trades ago
      (a strong multi-trade run, not a single-trade spike) with real quote
      reserves >= 1 SOL, so the 100 bps size cap allows a 0.01 SOL buy.
-     Buys carry a tight 2% max slippage: the harness rejects (for free) a
-     buy whose fill price ran >2% past the decision price, so we never chase
+     Buys carry a tight 3% max slippage: the harness rejects (for free) a
+     buy whose fill price ran >3% past the decision price, so we never chase
      a spike that already left.
   P) Pullback: a mint that ran >= 2x over its last 50 trades, then pulled
      back to <= 75% of that run's peak and is rising again.
@@ -33,7 +33,7 @@ LAMPORTS_PER_SOL = 1_000_000_000
 STAKE_LAMPORTS = 10_000_000            # 0.01 SOL per buy
 MIN_REAL_LAMPORTS = 1_000_000_000      # need real quote >= 1 SOL for the cap
 MOM_LOOKBACK = 20                      # trades
-MOM_MIN_RISE = 1.5                     # price now >= 2.5x price 20 trades ago
+MOM_MIN_RISE = 1.7                     # price now >= 2.7x price 20 trades ago
 PB_WINDOW = 50                         # trades
 PB_RUN_MULT = 2.0                      # ran >= 2x over the window
 PB_DROP = 0.75                         # pulled back to <= 75% of the run peak
